@@ -236,15 +236,14 @@
 
     /* Slow, smooth unscroll report animation (no forced page scroll) */
     #report-scroll-body {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease;
-    }
-    #report-scroll-body.unrolled {
-      max-height: 2600px;
-      opacity: 1;
-    }
+  max-height: 0px;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 1.8s ease-in-out, opacity 1.2s ease-in-out;
+}
+#report-scroll-body.unrolled {
+  opacity: 1;
+}
     .scroll-rod {
       background: linear-gradient(180deg, #E2CFAF 0%, #B8935F 48%, #7E5E35 100%);
     }
@@ -1796,12 +1795,13 @@
         const toolsAtMid = toolsHeading.getBoundingClientRect().top <= mid;
         const shouldOpen = reportAtMid && !toolsAtMid;
         if (shouldOpen !== reportOpenState) {
-          reportOpenState = shouldOpen;
-          reportBody.classList.toggle('unrolled', shouldOpen);
-          if (reportStatus) {
-            reportStatus.textContent = shouldOpen ? 'FIELD REPORT · UNROLLED' : 'FIELD REPORT · SCROLL TO READ';
-          }
-        }
+  reportOpenState = shouldOpen;
+  reportBody.classList.toggle('unrolled', shouldOpen);
+  reportBody.style.maxHeight = shouldOpen ? reportBody.scrollHeight + 'px' : '0px';
+  if (reportStatus) {
+    reportStatus.textContent = shouldOpen ? 'FIELD REPORT · UNROLLED' : 'FIELD REPORT · SCROLL TO READ';
+  }
+}
       }
       window.addEventListener('scroll', syncReportScroll, { passive: true });
       window.addEventListener('resize', syncReportScroll, { passive: true });
